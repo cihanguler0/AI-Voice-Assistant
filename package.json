@@ -1,0 +1,21 @@
+{
+  "name": "voice-virtual-assistant",
+  "version": "1.0.0",
+  "description": "Voice Virtual Assistant with ElevenLabs integration",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8080 -o"
+  },
+  "keywords": [
+    "voice",
+    "assistant",
+    "elevenlabs",
+    "ai",
+    "speech"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
