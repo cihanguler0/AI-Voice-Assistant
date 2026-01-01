@@ -1,9 +1,7 @@
-// ===== Configuration =====
 const ELEVENLABS_API_KEY_STORAGE = 'elevenlabs_api_key';
 const VOICE_ID_STORAGE = 'elevenlabs_voice_id';
-const DEFAULT_VOICE_ID = '21m00Tcm4TlvDq8ikWAM'; // Rachel
+const DEFAULT_VOICE_ID = '21m00Tcm4TlvDq8ikWAM';
 
-// ===== State Management =====
 let apiKey = localStorage.getItem(ELEVENLABS_API_KEY_STORAGE) || '';
 let selectedVoiceId = localStorage.getItem(VOICE_ID_STORAGE) || DEFAULT_VOICE_ID;
 let isListening = false;
@@ -14,7 +12,6 @@ let analyser = null;
 let animationId = null;
 let conversationHistory = [];
 
-// ===== DOM Elements =====
 const settingsBtn = document.getElementById('settingsBtn');
 const settingsPanel = document.getElementById('settingsPanel');
 const apiKeyInput = document.getElementById('apiKeyInput');
@@ -26,24 +23,17 @@ const conversationContainer = document.getElementById('conversationContainer');
 const statusMessage = document.getElementById('statusMessage');
 const waveformCanvas = document.getElementById('waveform');
 
-// ===== Initialize =====
 function init() {
-    // Set initial values
     apiKeyInput.value = apiKey;
     voiceSelect.value = selectedVoiceId;
 
-    // Initialize Speech Recognition
     initSpeechRecognition();
-
-    // Initialize Audio Context for visualization
     initAudioContext();
 
-    // Event Listeners
     settingsBtn.addEventListener('click', toggleSettings);
     saveSettingsBtn.addEventListener('click', saveSettings);
     micButton.addEventListener('click', toggleVoiceInteraction);
 
-    // Close settings when clicking outside
     document.addEventListener('click', (e) => {
         if (!settingsPanel.contains(e.target) && !settingsBtn.contains(e.target)) {
             settingsPanel.classList.remove('active');
@@ -53,7 +43,6 @@ function init() {
     showStatus('Ready to assist! Click the microphone to start.', 'info');
 }
 
-// ===== Settings Management =====
 function toggleSettings() {
     settingsPanel.classList.toggle('active');
 }
@@ -77,7 +66,6 @@ function saveSettings() {
     showStatus('Settings saved successfully!', 'success');
 }
 
-// ===== Speech Recognition =====
 function initSpeechRecognition() {
     if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -115,7 +103,6 @@ function initSpeechRecognition() {
     }
 }
 
-// ===== Audio Context & Visualization =====
 function initAudioContext() {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
     analyser = audioContext.createAnalyser();
@@ -169,7 +156,6 @@ function visualizeAudio(audioElement) {
     };
 }
 
-// ===== Voice Interaction =====
 function toggleVoiceInteraction() {
     if (isListening || isProcessing) {
         return;
@@ -193,9 +179,7 @@ function resetMicButton() {
     micStatus.textContent = 'Click to speak';
 }
 
-// ===== Message Management =====
 function addMessage(sender, content) {
-    // Remove welcome message if it exists
     const welcomeMessage = conversationContainer.querySelector('.welcome-message');
     if (welcomeMessage) {
         welcomeMessage.remove();
@@ -218,24 +202,19 @@ function addMessage(sender, content) {
     conversationContainer.appendChild(messageDiv);
     conversationContainer.scrollTop = conversationContainer.scrollHeight;
 
-    // Add to conversation history
     conversationHistory.push({ role: sender, content });
 }
 
-// ===== AI Processing =====
 async function processUserInput(userInput) {
     isProcessing = true;
     micStatus.textContent = 'Processing...';
     showStatus('Thinking...', 'info');
 
     try {
-        // Generate AI response (simple rule-based for now)
         const aiResponse = generateAIResponse(userInput);
 
-        // Add AI message to conversation
         addMessage('assistant', aiResponse);
 
-        // Convert to speech using ElevenLabs
         await speakText(aiResponse);
 
         showStatus('Response complete!', 'success');
@@ -250,54 +229,44 @@ async function processUserInput(userInput) {
 function generateAIResponse(input) {
     const lowerInput = input.toLowerCase();
 
-    // Greetings
     if (lowerInput.match(/\b(hello|hi|hey|greetings)\b/)) {
         return "Hello! I'm your AI voice assistant. How can I help you today?";
     }
 
-    // How are you
     if (lowerInput.match(/\bhow are you\b/)) {
         return "I'm doing great, thank you for asking! I'm here and ready to assist you with anything you need.";
     }
 
-    // Time
     if (lowerInput.match(/\b(time|what time)\b/)) {
         const now = new Date();
         return `The current time is ${now.toLocaleTimeString()}.`;
     }
 
-    // Date
     if (lowerInput.match(/\b(date|what day|today)\b/)) {
         const now = new Date();
         return `Today is ${now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}.`;
     }
 
-    // Weather (mock response)
     if (lowerInput.match(/\bweather\b/)) {
         return "I don't have access to real-time weather data yet, but I can tell you it's always sunny when we're chatting together!";
     }
 
-    // Name
     if (lowerInput.match(/\b(your name|who are you|what are you)\b/)) {
         return "I'm your AI voice assistant, powered by ElevenLabs. I'm here to help answer questions and have conversations with you!";
     }
 
-    // Capabilities
     if (lowerInput.match(/\b(what can you do|help|capabilities)\b/)) {
         return "I can help you with various tasks like telling you the time and date, having conversations, answering questions, and more. Just speak naturally and I'll do my best to assist you!";
     }
 
-    // Thank you
     if (lowerInput.match(/\b(thank you|thanks)\b/)) {
         return "You're very welcome! I'm always happy to help. Is there anything else you'd like to know?";
     }
 
-    // Goodbye
     if (lowerInput.match(/\b(bye|goodbye|see you)\b/)) {
         return "Goodbye! It was great talking with you. Feel free to come back anytime you need assistance!";
     }
 
-    // Joke
     if (lowerInput.match(/\b(joke|funny)\b/)) {
         const jokes = [
             "Why don't scientists trust atoms? Because they make up everything!",
@@ -308,7 +277,6 @@ function generateAIResponse(input) {
         return jokes[Math.floor(Math.random() * jokes.length)];
     }
 
-    // Default response
     const responses = [
         "That's interesting! Tell me more about that.",
         "I understand. Is there anything specific you'd like to know?",
@@ -320,7 +288,6 @@ function generateAIResponse(input) {
     return responses[Math.floor(Math.random() * responses.length)];
 }
 
-// ===== Text-to-Speech with ElevenLabs =====
 async function speakText(text) {
     showStatus('Speaking...', 'info');
 
@@ -350,18 +317,14 @@ async function speakText(text) {
         const audioUrl = URL.createObjectURL(audioBlob);
         const audio = new Audio(audioUrl);
 
-        // Visualize audio
         visualizeAudio(audio);
 
-        // Play audio
         await audio.play();
 
-        // Wait for audio to finish
         await new Promise((resolve) => {
             audio.onended = resolve;
         });
 
-        // Cleanup
         URL.revokeObjectURL(audioUrl);
 
     } catch (error) {
@@ -371,7 +334,6 @@ async function speakText(text) {
     }
 }
 
-// ===== Status Messages =====
 function showStatus(message, type = 'info') {
     statusMessage.textContent = message;
     statusMessage.className = `status-message ${type} show`;
@@ -381,5 +343,4 @@ function showStatus(message, type = 'info') {
     }, 3000);
 }
 
-// ===== Initialize App =====
 document.addEventListener('DOMContentLoaded', init);

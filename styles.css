@@ -1,4 +1,3 @@
-/* ===== CSS Variables ===== */
 :root {
     --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
@@ -22,7 +21,6 @@
     --transition-slow: 0.5s ease;
 }
 
-/* ===== Reset & Base Styles ===== */
 * {
     margin: 0;
     padding: 0;
@@ -45,7 +43,7 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: 
+    background:
         radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(245, 87, 108, 0.15) 0%, transparent 50%),
         radial-gradient(circle at 40% 20%, rgba(79, 172, 254, 0.1) 0%, transparent 50%);
@@ -53,7 +51,6 @@ body::before {
     z-index: 0;
 }
 
-/* ===== Container ===== */
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -65,7 +62,6 @@ body::before {
     flex-direction: column;
 }
 
-/* ===== Header ===== */
 .header {
     margin-bottom: 30px;
 }
@@ -118,7 +114,6 @@ body::before {
     box-shadow: var(--shadow-sm);
 }
 
-/* ===== Settings Panel ===== */
 .settings-panel {
     position: fixed;
     top: 0;
@@ -196,7 +191,6 @@ body::before {
     color: #764ba2;
 }
 
-/* ===== Buttons ===== */
 .btn {
     padding: 14px 28px;
     border: none;
@@ -223,7 +217,6 @@ body::before {
     transform: translateY(0);
 }
 
-/* ===== Main Content ===== */
 .main-content {
     flex: 1;
     display: flex;
@@ -231,7 +224,6 @@ body::before {
     gap: 30px;
 }
 
-/* ===== Conversation Container ===== */
 .conversation-container {
     flex: 1;
     background: var(--bg-card);
@@ -256,9 +248,19 @@ body::before {
 }
 
 @keyframes wave {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(20deg); }
-    75% { transform: rotate(-20deg); }
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(20deg);
+    }
+
+    75% {
+        transform: rotate(-20deg);
+    }
 }
 
 .welcome-message h2 {
@@ -275,7 +277,6 @@ body::before {
     font-size: 16px;
 }
 
-/* ===== Chat Messages ===== */
 .message {
     margin-bottom: 20px;
     animation: slideIn 0.3s ease;
@@ -286,6 +287,7 @@ body::before {
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -338,7 +340,6 @@ body::before {
     margin-right: 40px;
 }
 
-/* ===== Voice Control ===== */
 .voice-control {
     display: flex;
     flex-direction: column;
@@ -406,9 +407,12 @@ body::before {
 }
 
 @keyframes pulse {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: scale(1);
     }
+
     50% {
         transform: scale(1.05);
     }
@@ -419,6 +423,7 @@ body::before {
         transform: scale(1);
         opacity: 0.3;
     }
+
     100% {
         transform: scale(1.5);
         opacity: 0;
@@ -439,7 +444,6 @@ body::before {
     z-index: 1;
 }
 
-/* ===== Status Message ===== */
 .status-message {
     text-align: center;
     padding: 16px;
@@ -474,7 +478,6 @@ body::before {
     color: #f5576c;
 }
 
-/* ===== Responsive Design ===== */
 @media (max-width: 768px) {
     .container {
         padding: 15px;
@@ -551,7 +554,6 @@ body::before {
     }
 }
 
-/* ===== Scrollbar Styling ===== */
 .conversation-container::-webkit-scrollbar {
     width: 8px;
 }
